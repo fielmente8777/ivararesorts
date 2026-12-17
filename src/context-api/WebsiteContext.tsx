@@ -1,5 +1,5 @@
 "use client";
-import React, { createContext, useEffect, useState } from "react";
+import React, { createContext, useState } from "react";
 
 interface Props {
   children: React.ReactNode;
@@ -54,21 +54,8 @@ export const WebsiteProvider = ({ children }: Props) => {
 
   const [isOpenAmenityPopup, setIsOpenAmenityPopup] = useState(false);
   const [viewAllAmenities, setViewAllAmenities] = useState<AmenityGroup[]>([]);
-  useEffect(() => {
-    const fetchWebsiteData = async () => {
-      try {
-        const response = await fetch(
-          "https://nexon.eazotel.com/cms/get/website/anandvardhanresort"
-        );
-        const data = await response.json();
-        setWebsiteData(data?.WebsiteData["70592479"]);
-      } catch (error) {
-        console.error("Failed to fetch website data:", error);
-      }
-    };
-
-    fetchWebsiteData();
-  }, []);
+  // The FAQ uses its own list (faqData). The old Eazotel content read here
+  // (nexon /cms/get/website/anandvardhanresort) answered nothing: that account no longer exists.
 
   // console.log(websiteData);
 
